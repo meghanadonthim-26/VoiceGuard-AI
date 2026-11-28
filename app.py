@@ -35,7 +35,7 @@ print("VoiceGuard AI model loaded successfully!")
 # 2. DATABASE INITIALIZATION
 # ==============================================================
 
-DB_PATH = "/content/voiceguard.db"
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "voiceguard.db")
 
 def initialize_database():
 
@@ -300,7 +300,7 @@ def export_history():
 
     rows = load_history()
 
-    file_path = "/content/voiceguard_history.csv"
+    file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "voiceguard_history.csv")
 
     with open(file_path, "w", newline="", encoding="utf-8") as file:
 
